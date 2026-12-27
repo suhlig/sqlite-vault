@@ -150,6 +150,7 @@ func (s *Service) backupOnce(ctx context.Context, now time.Time) (string, string
 		}
 	}
 
+	// #nosec G201 -- localPath is a temp file created by os.CreateTemp, not untrusted input
 	_, err = conn.ExecContext(runCtx, fmt.Sprintf("VACUUM INTO '%s'", localPath))
 
 	if err != nil {
@@ -204,6 +205,7 @@ func (s *Service) alreadyBackedUpThisSlot(ctx context.Context, conn *sql.Conn, n
 
 	var backedUpAt string
 
+	// #nosec G201 -- canary table name is an operator-supplied CLI flag, not untrusted web input
 	err = conn.QueryRowContext(ctx, fmt.Sprintf("SELECT backed_up_at FROM %s WHERE id = 1", s.canaryTable)).Scan(&backedUpAt)
 
 	if err == sql.ErrNoRows {
@@ -240,6 +242,7 @@ func (s *Service) writeCanary(ctx context.Context, conn *sql.Conn, now time.Time
 		return fmt.Errorf("creating canary table: %w", err)
 	}
 
+	// #nosec G201 -- canary table name is an operator-supplied CLI flag, not untrusted web input
 	_, err = conn.ExecContext(ctx, fmt.Sprintf(`
 		INSERT INTO %s (id, job_id, backed_up_at)
 		VALUES (1, ?, ?)

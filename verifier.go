@@ -145,6 +145,7 @@ func (v *Verifier) verifyObject(ctx context.Context, objectName, slot string, ma
 	}
 
 	var backedUpAt string
+	// #nosec G201 -- canary table name is an operator-supplied CLI flag, not untrusted web input
 	if err := db.QueryRowContext(ctx, fmt.Sprintf(
 		"SELECT backed_up_at FROM %s WHERE id = 1", v.canaryTable,
 	)).Scan(&backedUpAt); err != nil {
