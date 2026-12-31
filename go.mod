@@ -8,7 +8,7 @@ require (
 	filippo.io/age v1.4.0
 	github.com/minio/minio-go/v7 v7.4.1
 	github.com/onsi/ginkgo/v2 v2.40.4
-	github.com/onsi/gomega v1.47.5
+	github.com/onsi/gomega v1.47.6
 	modernc.org/sqlite v1.64.0
 )
 
